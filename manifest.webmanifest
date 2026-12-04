@@ -1,0 +1,21 @@
+{
+  "name": "La Bàn 18–22 — Cố Vấn Trưởng Thành & Điểm Tin Tinh Hoa",
+  "short_name": "La Bàn 18–22",
+  "description": "Tờ báo buổi sáng cho người trẻ 18–22: 3 việc hôm nay, bản tin tinh hoa quét từ Internet, bí kíp giao tiếp và thử thách 24 giờ.",
+  "lang": "vi",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f6f1e7",
+  "theme_color": "#f6f1e7",
+  "categories": ["news", "lifestyle", "education"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon-1024.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any" }
+  ]
+}

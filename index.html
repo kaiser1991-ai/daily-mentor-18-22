@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La Bàn 18–22 — Cố Vấn Trưởng Thành &amp; Điểm Tin Tinh Hoa</title>
+<meta name="description" content="Tờ báo buổi sáng dành cho người trẻ 18–22: 3 việc hôm nay, bản tin tinh hoa quét từ Internet, bí kíp giao tiếp và thử thách 24h.">
+<meta name="theme-color" content="#f6f1e7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="La Bàn 18–22">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+/* ============ 1. TOKENS ============ */
+:root{
+  color-scheme: light;
+  --paper:#f6f1e7; --paper-2:#efe7d8; --card:#fdfaf3;
+  --ink:#191512; --ink-soft:#3a342c; --muted:#6f6659;
+  --rule:#d9cfbc; --rule-strong:#221d18;
+  --accent:#a3231f; --accent-soft:rgba(163,35,31,.08); --on-accent:#fff8ef;
+  --gold:#a8792a; --green:#2e6b4f; --red:#a3231f;
+  --tech:#2c5f86; --money:#2e6b4f; --psych:#6a4a8c;
+  --shadow:0 1px 0 rgba(0,0,0,.03), 0 14px 34px -22px rgba(48,36,14,.45);
+  --radius:14px;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,Roboto,sans-serif;
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+html[data-theme="dark"]{
+  color-scheme: dark;
+  --paper:#0e1014; --paper-2:#12161c; --card:#161a21;
+  --ink:#ece7db; --ink-soft:#cfc8b9; --muted:#a89f8f;
+  --rule:#2b3038; --rule-strong:#d8d1c2;
+  --accent:#e2574c; --accent-soft:rgba(226,87,76,.12); --on-accent:#160b0a;
+  --gold:#d9b26a; --green:#63b48c; --red:#ef8479;
+  --tech:#84bde3; --money:#7cc9a2; --psych:#bda1e4;
+  --shadow:0 1px 0 rgba(255,255,255,.02), 0 20px 44px -24px #000;
+}
+/* ============ 2. RESET / BASE ============ */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:16px; line-height:1.55;
+  overflow-x:hidden; min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;
+  background-image:
+    radial-gradient(1200px 500px at 15% -10%, rgba(168,121,42,.06), transparent 60%),
+    radial-gradient(900px 400px at 110% 10%, rgba(163,35,31,.05), transparent 55%);
+  background-attachment:fixed;
+}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-appearance:none;appearance:none}
+input,textarea{font:inherit;color:inherit}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:2px}
+h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+::selection{background:var(--accent);color:var(--on-accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* ============ 3. MASTHEAD ============ */
+.masthead{max-width:760px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top,0px)) 18px 12px}
+.masthead-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brandmark{font-family:var(--serif);font-weight:700;font-size:1.16rem;letter-spacing:.16em;line-height:1.1;white-space:nowrap}
+.brandmark .brand-age{color:var(--accent);letter-spacing:.04em}
+.header-actions{display:flex;gap:4px}
+.icon-btn{
+  width:42px;height:42px;display:grid;place-items:center;border-radius:50%;
+  border:1px solid var(--rule);background:var(--card);font-size:18px;line-height:1;
+  transition:transform .15s ease, background .2s ease;
+}
+.icon-btn:active{transform:scale(.94)}
+.rule-double{height:5px;border-top:2px solid var(--rule-strong);border-bottom:1px solid var(--rule-strong);margin:10px 0 8px;opacity:.9}
+.tagline{
+  font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);
+  font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.dateline{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:8px;padding-top:8px;border-top:1px solid var(--rule)}
+.dateline .date{font-family:var(--serif);font-style:italic;font-size:13.5px;color:var(--ink-soft)}
+.dateline .issue{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+/* ============ 4. LAYOUT / CONTROL PANEL ============ */
+main{max-width:760px;margin:0 auto;padding:0 14px calc(72px + var(--safe-b))}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow)}
+.control-panel{padding:14px 14px 12px;margin-top:4px}
+.control-label{display:flex;align-items:center;justify-content:space-between;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:8px}
+.age-seg{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:var(--paper-2);border:1px solid var(--rule);border-radius:11px;padding:4px}
+.age-seg button{
+  min-height:42px;border-radius:8px;font-weight:700;font-size:15px;color:var(--ink-soft);
+  letter-spacing:.01em;transition:background .18s ease,color .18s ease,box-shadow .18s ease;
+}
+.age-seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);box-shadow:0 2px 8px -2px rgba(0,0,0,.35)}
+html[data-theme="dark"] .age-seg button[aria-pressed="true"]{background:var(--ink);color:#141518}
+.publish-row{margin-top:12px}
+.btn{
+  min-height:46px;border-radius:10px;font-weight:700;font-size:15px;display:inline-flex;
+  align-items:center;justify-content:center;gap:8px;padding:0 18px;border:1px solid transparent;
+  transition:transform .12s ease,opacity .2s ease,background .2s ease;user-select:none;
+}
+.btn:active{transform:scale(.985)}
+.btn:disabled{opacity:.55;pointer-events:none}
+.btn-primary{width:100%;background:var(--accent);color:var(--on-accent);box-shadow:0 10px 24px -12px var(--accent)}
+.btn-ghost{background:var(--card);border-color:var(--rule);color:var(--ink-soft);min-height:40px;font-size:13.5px;padding:0 12px;border-radius:999px}
+.btn-ghost.is-active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.btn-sm{font-size:13px;min-height:36px}
+.btn-text{min-height:36px;font-size:13.5px;color:var(--accent);font-weight:700;padding:0 6px}
+.meta-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:.02em}
+.chip .dot{width:7px;height:7px;border-radius:50%;background:var(--muted);flex:none}
+.chip.is-saved .dot{background:var(--green)}
+.chip.is-error .dot{background:var(--red)}
+.chip-fire{color:var(--ink-soft)}
+.chip-fire .flame{font-size:13px}
+/* ============ 5. EMPTY / LOADING / ERROR ============ */
+.empty-state{margin-top:18px;padding:34px 22px 30px;text-align:center;border:1px dashed var(--rule);border-radius:var(--radius);background:linear-gradient(180deg,transparent,rgba(0,0,0,.015))}
+.compass-mark{
+  width:74px;height:74px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid var(--gold);color:var(--gold);font-size:32px;position:relative;
+  background:radial-gradient(circle at 50% 35%,rgba(168,121,42,.14),transparent 70%);
+}
+.compass-mark::after{content:"";position:absolute;inset:6px;border-radius:50%;border:1px dashed var(--rule)}
+.empty-state h2{font-family:var(--serif);font-weight:600;font-size:1.42rem;line-height:1.25;letter-spacing:-.01em}
+.empty-state p.lede{margin-top:10px;color:var(--muted);font-size:14.5px;max-width:34em;margin-left:auto;margin-right:auto}
+.steps{display:flex;justify-content:center;gap:18px;margin-top:22px;flex-wrap:wrap}
+.step{flex:1 1 120px;max-width:160px;min-width:96px}
+.step b{display:block;font-family:var(--serif);font-size:19px;color:var(--gold);margin-bottom:4px}
+.step span{display:block;font-size:12.5px;color:var(--muted);line-height:1.4}
+.empty-state .btn-link{margin-top:22px}
+.error-box{margin-top:14px;border:1px solid var(--accent);background:var(--accent-soft);border-radius:var(--radius);padding:14px 16px}
+.error-box h3{font-size:14px;font-weight:700;color:var(--accent);display:flex;gap:6px;align-items:center}
+.error-box p{margin-top:6px;font-size:13.5px;color:var(--ink-soft);overflow-wrap:anywhere}
+.error-box .btn{margin-top:10px}
+.loading-state{margin-top:18px}
+.loading-banner{display:flex;align-items:center;gap:10px;padding:12px 14px;margin-bottom:12px;border:1px solid var(--rule);border-radius:var(--radius);background:var(--card)}
+.spinner{width:16px;height:16px;border-radius:50%;border:2px solid var(--rule);border-top-color:var(--accent);animation:spin .8s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-banner .txt{font-size:13.5px;color:var(--ink-soft);font-weight:600}
+.skel-card{background:var(--card);border:1px solid var(--rule);border-radius:var(--radius);padding:18px;margin-bottom:12px}
+.skel{height:12px;border-radius:6px;margin-bottom:10px;background:linear-gradient(90deg,var(--paper-2) 25%,var(--rule) 37%,var(--paper-2) 63%);background-size:400% 100%;animation:shimmer 1.4s ease infinite}
+.skel.w40{width:40%}.skel.w70{width:70%}.skel.w90{width:90%}.skel.w55{width:55%}
+.skel.tall{height:22px}
+@keyframes shimmer{0%{background-position:100% 0}100%{background-position:0 0}}
+/* ============ 6. STORY CARDS ============ */
+.bulletin{margin-top:18px}
+.bulletin-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:2px 2px 12px}
+.bulletin-meta{font-size:11.5px;color:var(--muted);letter-spacing:.03em;display:flex;align-items:center;gap:6px}
+.bulletin-meta .live{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(46,107,79,.15);flex:none}
+.toolbar-actions{display:flex;gap:6px;flex-wrap:wrap}
+.story{background:var(--card);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 16px 16px;margin-top:14px;position:relative;overflow:hidden}
+.story::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),transparent 55%);opacity:.75}
+.story-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
+.story-num{font-family:var(--serif);font-style:italic;font-size:30px;line-height:1;color:var(--accent);padding-top:1px;min-width:34px}
+.story-kicker{font-size:10px;font-weight:700;letter-spacing:.19em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.story h2{font-family:var(--serif);font-weight:600;font-size:1.32rem;line-height:1.2;letter-spacing:-.01em}
+.story-sub{font-size:12.5px;color:var(--muted);margin-top:4px}
+.story-body{font-size:15px;color:var(--ink-soft)}
+.grounded-tag{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green);border:1px solid currentColor;border-radius:999px;padding:2px 7px;margin-left:6px;vertical-align:2px}
+/* tasks */
+.tasks{display:flex;flex-direction:column}
+.task{display:grid;grid-template-columns:30px 1fr;gap:12px;padding:13px 0;border-top:1px solid var(--rule);align-items:start}
+.task:first-child{border-top:0;padding-top:0}
+.task-check{position:relative;width:26px;height:26px;margin-top:1px;flex:none}
+.task-check input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer;z-index:2}
+.task-check .box{
+  position:absolute;inset:0;border:1.6px solid var(--muted);border-radius:7px;background:transparent;
+  transition:background .18s ease,border-color .18s ease;display:grid;place-items:center;
+}
+.task-check .box::after{content:"✓";font-size:16px;font-weight:800;color:var(--on-accent);opacity:0;transform:scale(.6);transition:opacity .18s ease,transform .18s ease}
+.task-check input:checked + .box{background:var(--green);border-color:var(--green)}
+.task-check input:checked + .box::after{opacity:1;transform:scale(1)}
+.task-check input:focus-visible + .box{outline:2px solid var(--accent);outline-offset:2px}
+.task-main{min-width:0}
+.task-cat{font-size:9.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
+.task-title{font-weight:650;font-size:15px;color:var(--ink);line-height:1.4}
+.task-detail{font-size:13.5px;color:var(--muted);line-height:1.5;margin-top:3px}
+.task.is-done .task-title{text-decoration:line-through;text-decoration-thickness:1px;color:var(--muted)}
+.task.is-done .task-detail{opacity:.6}
+.micro-note{font-size:12px;color:var(--muted);margin-top:10px;display:flex;align-items:center;gap:6px}
+.task-progress{height:3px;border-radius:99px;background:var(--paper-2);margin-top:12px;overflow:hidden}
+.task-progress i{display:block;height:100%;width:0;background:var(--green);transition:width .35s ease;border-radius:99px}
+/* news */
+.news-list{display:flex;flex-direction:column;gap:0}
+.news-item{padding:14px 0;border-top:1px solid var(--rule)}
+.news-item:first-child{border-top:0;padding-top:0}
+.news-topic{
+  display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:800;letter-spacing:.12em;
+  text-transform:uppercase;padding:3px 8px;border-radius:99px;margin-bottom:6px;
+}
+.news-topic.topic-tech{color:var(--tech);background:rgba(44,95,134,.11)}
+.news-topic.topic-money{color:var(--money);background:rgba(46,107,79,.11)}
+.news-topic.topic-psych{color:var(--psych);background:rgba(106,74,140,.11)}
+.news-headline{font-family:var(--serif);font-weight:600;font-size:1.08rem;line-height:1.32;color:var(--ink);letter-spacing:-.005em}
+.news-bullets{list-style:none;padding:0;margin:8px 0 0}
+.news-bullets li{position:relative;padding-left:14px;font-size:14px;color:var(--ink-soft);line-height:1.5;margin-top:4px}
+.news-bullets li::before{content:"";position:absolute;left:0;top:.58em;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.news-lesson{margin-top:10px;padding:9px 11px;border-left:2px solid var(--accent);background:var(--paper-2);border-radius:0 8px 8px 0;font-size:13px;line-height:1.5;color:var(--ink-soft)}
+.news-lesson b{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:2px}
+.news-source{font-size:11px;color:var(--muted);margin-top:6px;font-style:italic}
+.sources-foot{margin-top:14px;padding-top:10px;border-top:1px dashed var(--rule);font-size:11px;color:var(--muted);line-height:1.55}
+.sources-foot b{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:9.5px}
+.sources-foot a{color:var(--muted);text-decoration:underline;overflow-wrap:anywhere}
+/* talk */
+.talk-situation{font-size:14.5px;line-height:1.6;color:var(--ink-soft)}
+.talk-tip{margin-top:10px;font-size:14px;color:var(--ink-soft);padding:10px 12px;background:var(--paper-2);border-radius:8px}
+.talk-tip b{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:2px}
+.scripts{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.script{position:relative;padding:11px 13px 11px 34px;border:1px solid var(--rule);border-radius:10px;background:transparent;font-family:var(--serif);font-style:italic;font-size:14.5px;line-height:1.5;color:var(--ink)}
+.script::before{content:"“";position:absolute;left:11px;top:4px;font-size:30px;line-height:1;color:var(--gold);font-style:normal}
+.script-label{display:block;font-family:var(--sans);font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+/* challenge */
+.challenge-box{border:1px solid var(--rule);border-radius:12px;padding:14px;background:linear-gradient(180deg,var(--accent-soft),transparent 70%)}
+.challenge-title{font-family:var(--serif);font-size:1.16rem;font-weight:600;line-height:1.3}
+.challenge-meta{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--accent);margin-top:6px;letter-spacing:.03em}
+.note-wrap{margin-top:14px}
+.note-label{display:flex;justify-content:space-between;align-items:baseline;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.note-label .saved{color:var(--green);font-weight:600;letter-spacing:.02em;text-transform:none;font-size:11px;opacity:0;transition:opacity .3s ease}
+.note-label .saved.show{opacity:1}
+#noteInput{
+  width:100%;min-height:92px;resize:vertical;border:1px solid var(--rule);border-radius:10px;
+  padding:11px 12px;font-size:16px;line-height:1.5;background:var(--paper);color:var(--ink);
+}
+#noteInput::placeholder{color:var(--muted);opacity:.8}
+/* ============ 7. CHAT ============ */
+.chat{margin-top:26px;padding:0;overflow:hidden}
+.chat-head{padding:16px 16px 12px;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.chat-head h2{font-family:var(--serif);font-size:1.2rem;font-weight:600;display:flex;align-items:center;gap:8px}
+.chat-head p{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.45}
+.chat-badge{font-size:9.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--green);border:1px solid currentColor;border-radius:99px;padding:2px 7px;white-space:nowrap;margin-top:3px}
+.chat-log{padding:14px 16px;display:flex;flex-direction:column;gap:10px;max-height:430px;overflow-y:auto;scroll-behavior:smooth}
+.chat-empty{font-size:13.5px;color:var(--muted);text-align:center;padding:10px 8px 4px;line-height:1.55}
+.msg{max-width:88%;padding:10px 12px;border-radius:12px;font-size:14.5px;line-height:1.55;overflow-wrap:anywhere}
+.msg.user{align-self:flex-end;background:var(--accent);color:var(--on-accent);border-bottom-right-radius:4px}
+.msg.model{align-self:flex-start;background:var(--paper-2);color:var(--ink-soft);border:1px solid var(--rule);border-bottom-left-radius:4px}
+.msg.model p{margin:0 0 6px}
+.msg.model p:last-child{margin-bottom:0}
+.msg.model ul{margin:4px 0 6px;padding-left:17px}
+.msg.model li{margin:2px 0}
+.msg.model strong{color:var(--ink);font-weight:700}
+.msg .msg-tag{display:block;font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.65;margin-bottom:3px}
+.msg.err{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.typing{display:inline-flex;gap:3px;padding:4px 2px}
+.typing i{width:5px;height:5px;border-radius:50%;background:var(--muted);animation:bounce 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bounce{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.chat-chips{display:flex;gap:6px;padding:0 16px 10px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.chat-chips::-webkit-scrollbar{display:none}
+.chat-chip{flex:none;font-size:12.5px;padding:7px 11px;border-radius:99px;border:1px solid var(--rule);background:var(--card);color:var(--ink-soft);white-space:nowrap}
+.chat-chip:active{background:var(--paper-2)}
+.chat-form{display:flex;gap:8px;padding:10px 12px calc(10px + var(--safe-b));border-top:1px solid var(--rule);background:var(--paper-2);align-items:flex-end}
+#chatInput{
+  flex:1;min-height:44px;max-height:130px;resize:none;border:1px solid var(--rule);border-radius:11px;
+  padding:11px 12px;font-size:16px;line-height:1.4;background:var(--card);color:var(--ink);
+}
+#chatInput::placeholder{color:var(--muted);opacity:.8}
+.chat-send{width:46px;height:46px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-size:17px;flex:none}
+.chat-send:disabled{opacity:.45}
+/* ============ 8. MODAL ============ */
+.modal{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,8,5,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);padding:0}
+.modal-panel{
+  width:100%;max-width:480px;background:var(--card);border:1px solid var(--rule);
+  border-radius:18px 18px 0 0;padding:18px 18px calc(20px + var(--safe-b));
+  box-shadow:0 -20px 50px rgba(0,0,0,.3);animation:up .25s ease;
+  max-height:92vh;overflow-y:auto;
+}
+@keyframes up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.modal-head h2{font-family:var(--serif);font-size:1.28rem;font-weight:600}
+.modal-sub{font-size:12.5px;color:var(--muted);line-height:1.5;margin-bottom:14px}
+.field-label{display:block;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:12px 0 6px}
+.key-row{display:flex;gap:6px}
+.key-row input{
+  flex:1;min-width:0;height:46px;border:1px solid var(--rule);border-radius:10px;padding:0 12px;
+  font-size:16px;background:var(--paper);color:var(--ink);letter-spacing:.02em;
+}
+.key-row .icon-btn{width:46px;height:46px;border-radius:10px;flex:none}
+.modal-note{font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:10px}
+.modal-note code{font-size:11px;background:var(--paper-2);padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}
+.modal-actions{display:flex;gap:8px;margin-top:16px}
+.modal-actions .btn{flex:1}
+.modal-actions .btn-primary{flex:1.6}
+.modal-foot{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+/* ============ 9. TOAST / FOOTER ============ */
+.toast{
+  position:fixed;left:50%;bottom:calc(22px + var(--safe-b));transform:translate(-50%,14px);
+  background:var(--ink);color:var(--paper);font-size:13px;font-weight:600;padding:10px 16px;
+  border-radius:99px;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);z-index:80;opacity:0;
+  pointer-events:none;transition:opacity .25s ease,transform .25s ease;max-width:88vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--rule);text-align:center;font-size:11px;color:var(--muted);line-height:1.6}
+.footer .f-brand{font-family:var(--serif);letter-spacing:.12em;font-size:11px;text-transform:uppercase;color:var(--ink-soft)}
+@media(min-width:640px){
+  .masthead{padding-top:calc(18px + env(safe-area-inset-top,0px))}
+  main{padding-left:20px;padding-right:20px}
+  .story{padding:22px 24px}
+  .brandmark{font-size:1.34rem}
+  .tagline{font-size:10.5px}
+  .modal{align-items:center}
+  .modal-panel{border-radius:18px;margin:20px;padding-bottom:22px}
+  .chat-form{padding-bottom:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .chat-log{scroll-behavior:auto}
+}
+/* topic colors — dark overrides (plain rgba, iOS 15 safe) */
+html[data-theme="dark"] .news-topic.topic-tech{background:rgba(132,189,227,.14)}
+html[data-theme="dark"] .news-topic.topic-money{background:rgba(124,201,162,.14)}
+html[data-theme="dark"] .news-topic.topic-psych{background:rgba(189,161,228,.14)}
+.empty-state-link{margin-top:20px}
+.talk-body p{margin:0}
+#talkScripts .script > span:not(.script-label){display:block}
+.sources-foot a{margin-right:4px;word-break:break-word}
+.error-box p,.msg,.talk-situation,.news-headline,.challenge-title{word-break:break-word}
+.chat-empty{margin:0}
+.modal[hidden]{display:none!important}
+.key-row input[type="password"]{letter-spacing:.08em}
+@media (max-width:359px){
+  .brandmark{font-size:1.02rem;letter-spacing:.1em}
+  .age-seg button{font-size:14px;min-height:40px;padding:0}
+  .dateline .issue{display:none}
+  .story{padding-left:13px;padding-right:13px}
+  .story-num{font-size:26px;min-width:30px}
+  .story h2{font-size:1.22rem}
+}
+</style>
+</head>
+<body>
+<a class="sr-only" href="#main">Chuyển tới nội dung</a>
+
+<header class="masthead">
+  <div class="masthead-top">
+    <h1 class="brandmark">LA BÀN <span class="brand-age">18–22</span></h1>
+    <div class="header-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Đổi giao diện sáng/tối" title="Đổi giao diện"><span id="themeIcon" aria-hidden="true">☾</span></button>
+      <button class="icon-btn" id="settingsBtn" type="button" aria-label="Cài đặt API key" title="Cài đặt">⚙️</button>
+    </div>
+  </div>
+  <div class="rule-double" aria-hidden="true"></div>
+  <p class="tagline">Cố vấn trưởng thành &amp; điểm tin tinh hoa</p>
+  <div class="dateline">
+    <span class="date" id="dateLabel">—</span>
+    <span class="issue" id="issueLabel">Ấn phẩm hằng ngày</span>
+  </div>
+</header>
+
+<main id="main">
+  <section class="card control-panel" aria-label="Chọn độ tuổi và xuất bản bản tin">
+    <div class="control-label"><span>Bạn năm nay</span><span id="ageHint">18 – 22 tuổi</span></div>
+    <div class="age-seg" id="ageSeg" role="group" aria-label="Chọn độ tuổi">
+      <button type="button" data-age="18" aria-pressed="false">18t</button>
+      <button type="button" data-age="19" aria-pressed="false">19t</button>
+      <button type="button" data-age="20" aria-pressed="true">20t</button>
+      <button type="button" data-age="21" aria-pressed="false">21t</button>
+      <button type="button" data-age="22" aria-pressed="false">22t</button>
+    </div>
+    <div class="publish-row">
+      <button class="btn btn-primary" id="publishBtn" type="button">☀️ Xuất bản Bản tin Hôm nay</button>
+    </div>
+    <div class="meta-row">
+      <span class="chip" id="statusChip"><i class="dot" aria-hidden="true"></i><span id="statusText">Chưa xuất bản hôm nay</span></span>
+      <span class="chip chip-fire" id="streakChip" title="Chuỗi ngày hoàn thành đủ 3 việc"><span class="flame" aria-hidden="true">🔥</span><span id="streakText">Chuỗi 0 ngày</span></span>
+    </div>
+  </section>
+
+  <div class="error-box" id="errorBox" hidden>
+    <h3><span aria-hidden="true">⚠️</span> Không xuất bản được bản tin</h3>
+    <p id="errorText"></p>
+    <button class="btn btn-ghost btn-sm" id="errorRetry" type="button">Thử lại</button>
+    <button class="btn btn-text btn-sm" id="errorSettings" type="button">Mở cài đặt</button>
+  </div>
+
+  <section class="empty-state" id="emptyState" aria-label="Giới thiệu">
+    <div class="compass-mark" aria-hidden="true">🧭</div>
+    <h2>Tờ báo của riêng bạn, mỗi sáng.</h2>
+    <p class="lede">Chọn tuổi, bấm xuất bản. La Bàn quét Internet, chắt lọc tin tinh hoa và soạn cho bạn một bản tin ngắn — đọc 4 phút, dùng cả ngày.</p>
+    <div class="steps">
+      <div class="step"><b>01</b><span>3 việc thực tế đúng tuổi</span></div>
+      <div class="step"><b>02</b><span>3 tin nóng đã kiểm chứng</span></div>
+      <div class="step"><b>03</b><span>1 thử thách 24 giờ</span></div>
+    </div>
+    <button class="btn btn-text empty-state-link" id="emptyKeyBtn" type="button">🔑 Thêm Gemini API key</button>
+  </section>
+
+  <section class="loading-state" id="loadingState" hidden aria-live="polite">
+    <div class="loading-banner"><span class="spinner" aria-hidden="true"></span><span class="txt" id="loadingText">Đang kết nối Google Search…</span></div>
+    <div class="skel-card"><div class="skel tall w40"></div><div class="skel w90"></div><div class="skel w70"></div><div class="skel w55"></div></div>
+    <div class="skel-card"><div class="skel tall w70"></div><div class="skel w90"></div><div class="skel w90"></div><div class="skel w40"></div></div>
+    <div class="skel-card"><div class="skel tall w55"></div><div class="skel w70"></div></div>
+  </section>
+
+  <div class="bulletin" id="bulletin" hidden>
+    <div class="bulletin-toolbar">
+      <div class="bulletin-meta"><span class="live" aria-hidden="true"></span><span id="bulletinMeta">Bản tin hôm nay</span></div>
+      <div class="toolbar-actions">
+        <button class="btn btn-ghost btn-sm" id="audioBtn" type="button">🔊 Nghe điểm tin</button>
+        <button class="btn btn-ghost btn-sm" id="refreshBtn" type="button">🔄 Làm mới bản tin</button>
+      </div>
+    </div>
+
+    <article class="story" id="cardTasks">
+      <header class="story-head">
+        <span class="story-num" aria-hidden="true">01</span>
+        <div>
+          <p class="story-kicker">La bàn 3 việc</p>
+          <h2>3 việc hôm nay</h2>
+          <p class="story-sub" id="taskSub">Rèn tư duy · Rèn kỷ luật · Rèn giao tiếp</p>
+        </div>
+      </header>
+      <div class="tasks" id="tasksList"></div>
+      <div class="task-progress" aria-hidden="true"><i id="taskProgressBar"></i></div>
+      <p class="micro-note"><span aria-hidden="true">✅</span><span id="taskHint">Tích đủ 3 việc để giữ chuỗi ngày.</span></p>
+    </article>
+
+    <article class="story" id="cardNews">
+      <header class="story-head">
+        <span class="story-num" aria-hidden="true">02</span>
+        <div>
+          <p class="story-kicker">Quét từ Internet</p>
+          <h2>Bản tin tinh hoa &amp; xu hướng mới</h2>
+          <p class="story-sub">Công nghệ – AI · Kinh tế – Tài chính · Tâm lý – Sự nghiệp</p>
+        </div>
+      </header>
+      <div class="news-list" id="newsList"></div>
+      <div class="sources-foot" id="sourcesFoot" hidden></div>
+    </article>
+
+    <article class="story" id="cardTalk">
+      <header class="story-head">
+        <span class="story-num" aria-hidden="true">03</span>
+        <div>
+          <p class="story-kicker">Bí kíp giao tiếp</p>
+          <h2 id="talkTitle">Nói chuyện khéo, tự tin hơn</h2>
+          <p class="story-sub">Tình huống thật · Câu thoại dùng được ngay</p>
+        </div>
+      </header>
+      <div class="talk-body">
+        <p class="talk-situation" id="talkSituation"></p>
+        <div class="talk-tip"><b>Ghi nhớ nhanh</b><span id="talkTip"></span></div>
+        <div class="scripts" id="talkScripts"></div>
+      </div>
+    </article>
+
+    <article class="story" id="cardChallenge">
+      <header class="story-head">
+        <span class="story-num" aria-hidden="true">04</span>
+        <div>
+          <p class="story-kicker">Thử thách 24 giờ</p>
+          <h2>Thực chiến ngoài đời</h2>
+          <p class="story-sub">Bản lĩnh lớn lên từ việc nhỏ làm thật.</p>
+        </div>
+      </header>
+      <div class="challenge-box">
+        <h3 class="challenge-title" id="challengeTitle"></h3>
+        <p class="story-body" id="challengeDetail"></p>
+        <span class="challenge-meta" id="challengeMeta">⏱ Trong 24h tới</span>
+      </div>
+      <div class="note-wrap">
+        <div class="note-label"><span>Sổ tay sau khi làm</span><span class="saved" id="noteSaved">Đã lưu ✓</span></div>
+        <textarea id="noteInput" maxlength="600" placeholder="Làm xong cảm thấy thế nào? Bạn học được gì? Ghi lại 1–2 dòng…" aria-label="Ghi chú cảm nhận sau thử thách"></textarea>
+      </div>
+    </article>
+  </div>
+
+  <section class="card chat" aria-label="Hỏi đáp cố vấn 1-1">
+    <div class="chat-head">
+      <div>
+        <h2>💬 Hỏi đáp Cố vấn 1-1</h2>
+        <p>Hỏi thẳng chuyện học, tiền, giao tiếp, định hướng tuổi 18–22.</p>
+      </div>
+      <span class="chat-badge">Trực tuyến</span>
+    </div>
+    <div class="chat-log" id="chatLog" aria-live="polite">
+      <p class="chat-empty" id="chatEmpty">Chưa có câu hỏi nào. Bạn đang vướng điều gì?<br>Ví dụ: “Làm sao nói không mà không mất lòng?”</p>
+    </div>
+    <div class="chat-chips" id="chatChips" aria-label="Câu hỏi gợi ý">
+      <button class="chat-chip" type="button">Làm sao bớt nghiện điện thoại?</button>
+      <button class="chat-chip" type="button">Sinh viên quản lý 2 triệu/tháng thế nào?</button>
+      <button class="chat-chip" type="button">Bắt chuyện với người lạ bớt run?</button>
+      <button class="chat-chip" type="button">Có nên học thêm AI không?</button>
+    </div>
+    <form class="chat-form" id="chatForm">
+      <textarea id="chatInput" rows="1" maxlength="1200" placeholder="Hỏi cố vấn bất cứ điều gì…" aria-label="Câu hỏi của bạn"></textarea>
+      <button class="chat-send" id="chatSend" type="submit" aria-label="Gửi câu hỏi">➤</button>
+    </form>
+  </section>
+
+  <footer class="footer">
+    <p class="f-brand">La Bàn 18–22 · Số ra hằng ngày</p>
+    <p>Nội dung do AI tổng hợp từ Internet · Không thay thế tư vấn y tế, pháp lý hay tài chính chuyên môn.<br>Dữ liệu của bạn chỉ nằm trên thiết bị này.</p>
+  </footer>
+</main>
+
+<div class="modal" id="settingsModal" hidden>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-head">
+      <h2 id="settingsTitle">⚙️ Cài đặt</h2>
+      <button class="icon-btn" id="settingsClose" type="button" aria-label="Đóng cài đặt">✕</button>
+    </div>
+    <p class="modal-sub">La Bàn dùng Gemini API để quét Internet và soạn bản tin riêng cho bạn. Nhập key một lần, dùng trên thiết bị này.</p>
+    <label class="field-label" for="apiKeyInput">Gemini API key</label>
+    <div class="key-row">
+      <input id="apiKeyInput" type="password" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="AIza…">
+      <button class="icon-btn" id="keyToggle" type="button" aria-label="Hiện hoặc ẩn key">👁</button>
+    </div>
+    <p class="modal-note">Key được lưu bằng <code>localStorage</code> ngay trên máy bạn, không gửi tới máy chủ nào khác ngoài Google. Lấy key miễn phí tại <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a>.</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="keyClear" type="button">Xoá key</button>
+      <button class="btn btn-primary" id="keySave" type="button">Lưu &amp; đóng</button>
+    </div>
+    <div class="modal-foot"><span>Model: <code>gemini-3.5-flash-lite</code></span><span>Google Search Grounding: bật</span></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+const MODEL = 'gemini-3.5-flash-lite';
+const API_HOST = 'https://generativelanguage.googleapis.com/v1beta/models/';
+const LS = { key:'laban.apiKey', age:'laban.age', theme:'laban.theme', streak:'laban.streak' };
+const TODAY = (() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); })();
+
+const state = {
+  age: 20,
+  busy: false,
+  chatBusy: false,
+  speaking: false,
+  bulletin: null,
+  generatedAt: 0,
+  grounded: false,
+  sources: [],
+  chat: []
+};
+
+const TOPICS = {
+  tech:  { label: 'Công nghệ & AI', cls: 'topic-tech' },
+  money: { label: 'Kinh tế & Tài chính', cls: 'topic-money' },
+  psych: { label: 'Tâm lý & Sự nghiệp', cls: 'topic-psych' }
+};
+const CAT_LABEL = { mind:'Tư duy · Kiến thức', body:'Kỷ luật · Thể chất', social:'Giao tiếp · Tự tin' };
+
+/* ---------- tiện ích ---------- */
+const $ = (id) => document.getElementById(id);
+function pad2(n){ return String(n).padStart(2,'0'); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function el(tag, cls, text){
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+}
+function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+function lsSet(k,v){ try { localStorage.setItem(k,v); return true; } catch(e){ return false; } }
+function lsDel(k){ try { localStorage.removeItem(k); } catch(e){} }
+function readJSON(k, fb){
+  try { const raw = lsGet(k); return raw ? JSON.parse(raw) : fb; } catch(e){ return fb; }
+}
+function writeJSON(k, v){ return lsSet(k, JSON.stringify(v)); }
+function keyOf(prefix){ return prefix + '.' + TODAY; }
+function shiftDate(days){
+  const d = new Date(); d.setDate(d.getDate() + days);
+  return d.getFullYear() + '-' + pad2(d.getMonth()+1) + '-' + pad2(d.getDate());
+}
+function viLongDate(d){
+  try { return new Intl.DateTimeFormat('vi-VN', { weekday:'long', day:'2-digit', month:'long', year:'numeric' }).format(d); }
+  catch(e){ return d.toLocaleDateString(); }
+}
+function viTime(ts){
+  try { return new Intl.DateTimeFormat('vi-VN', { hour:'2-digit', minute:'2-digit' }).format(new Date(ts)); }
+  catch(e){ return ''; }
+}
+let toastTimer = 0;
+function toast(msg){
+  const t = $('toast');
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3600);
+}
+
+/* ---------- giao diện: theme ---------- */
+function applyTheme(theme, persist){
+  document.documentElement.setAttribute('data-theme', theme);
+  const icon = $('themeIcon');
+  if (icon) icon.textContent = theme === 'dark' ? '☀' : '☾';
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', theme === 'dark' ? '#0e1014' : '#f6f1e7');
+  if (persist) lsSet(LS.theme, theme);
+}
+function initTheme(){
+  const saved = lsGet(LS.theme);
+  if (saved === 'dark' || saved === 'light') { applyTheme(saved, false); return; }
+  const mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+  applyTheme(mq && mq.matches ? 'dark' : 'light', false);
+}
+
+/* ---------- giao diện: trạng thái ---------- */
+function setStatus(kind, text){
+  const chip = $('statusChip');
+  const label = $('statusText');
+  if (!chip || !label) return;
+  chip.classList.toggle('is-saved', kind === 'saved');
+  chip.classList.toggle('is-error', kind === 'error');
+  label.textContent = text;
+}
+function setBusy(on){
+  state.busy = on;
+  const pub = $('publishBtn'), ref = $('refreshBtn'), audio = $('audioBtn');
+  if (pub) { pub.disabled = on; pub.textContent = on ? '⏳ Đang biên tập bản tin…' : '☀️ Xuất bản Bản tin Hôm nay'; }
+  if (ref) ref.disabled = on;
+  if (audio) audio.disabled = on;
+  $('emptyState').hidden = on || !!state.bulletin;
+  $('loadingState').hidden = !on;
+  if (on) $('errorBox').hidden = true;
+}
+const LOADING_LINES = [
+  'Đang kết nối Google Search…',
+  'Đang quét tin công nghệ & AI…',
+  'Đang kiểm tra kinh tế – tài chính…',
+  'Đang đọc nghiên cứu tâm lý & sự nghiệp…',
+  'Đang biên tập cho vừa một trang báo…'
+];
+function startLoadingCycle(){
+  let i = 0;
+  const txt = $('loadingText');
+  if (txt) txt.textContent = LOADING_LINES[0];
+  stopLoadingCycle();
+  state._loadTimer = setInterval(() => {
+    i = (i + 1) % LOADING_LINES.length;
+    const t = $('loadingText');
+    if (t) t.textContent = LOADING_LINES[i];
+  }, 2600);
+}
+function stopLoadingCycle(){ if (state._loadTimer) { clearInterval(state._loadTimer); state._loadTimer = 0; } }
+
+/* ---------- streak ---------- */
+function getStreak(){
+  const s = readJSON(LS.streak, null);
+  return s && typeof s.count === 'number' ? s : { count:0, last:null };
+}
+function renderStreak(){
+  const s = getStreak();
+  const t = $('streakText');
+  if (t) t.textContent = 'Chuỗi ' + s.count + ' ngày';
+  const chip = $('streakChip');
+  if (chip) chip.title = s.count > 0 ? ('Hoàn thành đủ 3 việc ' + s.count + ' ngày liên tiếp') : 'Hoàn thành đủ 3 việc mỗi ngày để xây chuỗi';
+}
+function rewardStreak(){
+  const s = getStreak();
+  if (s.last === TODAY) return;
+  s.count = (s.last === shiftDate(-1)) ? s.count + 1 : 1;
+  s.last = TODAY;
+  writeJSON(LS.streak, s);
+  renderStreak();
+  toast('🔥 Chuỗi ' + s.count + ' ngày! Đủ 3 việc hôm nay.');
+}
+
+/* ---------- Gemini API ---------- */
+function getKey(){ return (lsGet(LS.key) || '').trim(); }
+function humanError(e){
+  const status = e && e.status;
+  const raw = (e && e.message) ? String(e.message).slice(0, 260) : 'Lỗi không xác định';
+  if (status === 400) return new Error('API key chưa đúng hoặc request không hợp lệ. Kiểm tra lại key trong Cài đặt. (' + raw + ')');
+  if (status === 401 || status === 403) return new Error('Key bị từ chối hoặc chưa bật quyền. Hãy tạo key mới ở AI Studio. (' + raw + ')');
+  if (status === 404) return new Error('Không tìm thấy model "' + MODEL + '". Có thể key chưa hỗ trợ model này. (' + raw + ')');
+  if (status === 429) return new Error('Đã hết lượt gọi miễn phí hôm nay hoặc gọi quá nhanh. Đợi vài phút rồi thử lại. (' + raw + ')');
+  if (status >= 500) return new Error('Máy chủ Google đang bận. Thử lại sau ít phút. (' + raw + ')');
+  if (e && e.name === 'TypeError') return new Error('Không kết nối được Internet hoặc bị chặn mạng. Kiểm tra Wi-Fi/4G rồi thử lại.');
+  return new Error(raw);
+}
+async function apiAttempt(body, key, useSearch){
+  const payload = JSON.parse(JSON.stringify(body));
+  if (useSearch) payload.tools = [{ googleSearch: {} }];
+  if (!useSearch) delete payload.tools;
+  let res;
+  try {
+    res = await fetch(API_HOST + MODEL + ':generateContent?key=' + encodeURIComponent(key), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+  } catch(e){ e.status = 0; throw e; }
+  if (!res.ok){
+    let msg = '';
+    try { const j = await res.json(); msg = (j && j.error && j.error.message) || ''; } catch(e){}
+    const err = new Error(msg || ('HTTP ' + res.status));
+    err.status = res.status;
+    throw err;
+  }
+  return res.json();
+}
+async function callGemini(opts){
+  const body = { contents: opts.contents, generationConfig: {
+    temperature: opts.temperature == null ? 0.75 : opts.temperature,
+    maxOutputTokens: opts.maxTokens || 2600,
+    topP: 0.9
+  }};
+  if (opts.system) body.systemInstruction = { parts: [{ text: opts.system }] };
+  if (opts.jsonMode) body.generationConfig.responseMimeType = 'application/json';
+  const wantSearch = opts.search !== false;
+  let data = null, usedSearch = false;
+  try {
+    data = await apiAttempt(body, opts.key, wantSearch);
+    usedSearch = wantSearch;
+  } catch(first){
+    if (wantSearch){
+      try { data = await apiAttempt(body, opts.key, false); usedSearch = false; }
+      catch(second){ throw humanError(second && second.status ? second : first); }
+    } else {
+      throw humanError(first);
+    }
+  }
+  return { data, usedSearch };
+}
+function readText(data){
+  const blocked = data && data.promptFeedback && data.promptFeedback.blockReason;
+  if (blocked) throw new Error('Yêu cầu bị bộ lọc an toàn chặn (' + blocked + '). Thử câu khác nhé.');
+  const cand = data && data.candidates && data.candidates[0];
+  if (!cand) throw new Error('Gemini không trả về nội dung. Thử lại giúp mình.');
+  if (cand.finishReason === 'SAFETY') throw new Error('Nội dung bị chặn vì lý do an toàn. Thử câu khác nhé.');
+  const parts = (cand.content && cand.content.parts) || [];
+  const text = parts.map(p => p.text || '').join('').trim();
+  if (!text) throw new Error('Gemini trả về nội dung rỗng. Thử lại nhé.');
+  return text;
+}
+function readSources(data){
+  try {
+    const meta = data.candidates[0].groundingMetadata || {};
+    const chunks = meta.groundingChunks || [];
+    const seen = {};
+    return chunks.map(c => c.web ? { uri: c.web.uri || '', title: c.web.title || '' } : null)
+      .filter(Boolean)
+      .filter(s => { if (!s.uri || seen[s.uri]) return false; seen[s.uri] = 1; return true; })
+      .slice(0, 5);
+  } catch(e){ return []; }
+}
+
+/* ---------- giọng đọc tiếng Việt ---------- */
+const speech = { queue: [], active: false, voice: null };
+function refreshVoices(){
+  try {
+    const voices = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    if (!voices.length) return;
+    const vi = voices.filter(v => /^vi([-_]|$)/i.test(v.lang || ''));
+    speech.voice = vi.find(v => /vi[-_]VN/i.test(v.lang)) || vi[0] || null;
+  } catch(e){ speech.voice = null; }
+}
+function setAudioState(on){
+  state.speaking = on;
+  const b = $('audioBtn');
+  if (b){ b.classList.toggle('is-active', on); b.textContent = on ? '⏸ Dừng đọc' : '🔊 Nghe điểm tin'; }
+}
+function speakNext(){
+  if (!speech.active) return;
+  const text = speech.queue.shift();
+  if (!text){ speech.active = false; setAudioState(false); return; }
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'vi-VN';
+  if (speech.voice) u.voice = speech.voice;
+  u.rate = 0.98;
+  u.pitch = 1;
+  u.onend = () => speakNext();
+  u.onerror = () => { speech.active = false; setAudioState(false); };
+  speechSynthesis.speak(u);
+}
+function stopSpeech(){
+  speech.active = false;
+  speech.queue = [];
+  try { speechSynthesis.cancel(); } catch(e){}
+  setAudioState(false);
+}
+function startSpeech(parts){
+  if (!('speechSynthesis' in window)){ toast('Thiết bị này không hỗ trợ đọc giọng nói.'); return; }
+  refreshVoices();
+  let voices = [];
+  try { voices = speechSynthesis.getVoices(); } catch(e){ voices = []; }
+  if (voices.length && !speech.voice){
+    toast('Máy chưa có giọng tiếng Việt. Vào Cài đặt > Trợ năng > Nội dung đọc > Giọng nói > Tiếng Việt để tải, rồi thử lại.');
+    return;
+  }
+  try { speechSynthesis.cancel(); } catch(e){}
+  speech.queue = parts.filter(Boolean);
+  speech.active = true;
+  setAudioState(true);
+  speakNext();
+}
+/* ---------- prompt ---------- */
+const SYSTEM_PROMPT = [
+  'Bạn là "La Bàn 18–22", một cố vấn trưởng thành sắc sảo, ấm áp và cực kỳ thực tế dành cho người Việt 18–22 tuổi.',
+  'Bạn nói tiếng Việt tự nhiên, thẳng thắn, không sáo rỗng, không hô hào, không bán khóa học.',
+  'Bạn có công cụ Google Search: hãy chủ động tìm tin MỚI NHẤT trước khi viết. Chỉ nêu thông tin có thật, không bịa số liệu, không bịa trích dẫn.',
+  'Bạn luôn trả về đúng một object JSON hợp lệ, không kèm markdown, không kèm lời dẫn.'
+].join(' ');
+
+function ageContext(age){
+  const map = {
+    18: 'vừa tốt nghiệp phổ thông hoặc năm nhất đại học, còn bỡ ngỡ, đang sống cùng gia đình hoặc ký túc xá, ít tiền tiêu vặt',
+    19: 'sinh viên năm 1–2, đang xây thói quen tự học, lần đầu tự quản lý thời gian và tiền bạc',
+    20: 'sinh viên giữa chặng, bắt đầu thử việc làm thêm, câu lạc bộ, dự án cá nhân',
+    21: 'sinh viên năm 3–4, chuẩn bị thực tập, chọn hướng nghề, áp lực ngoại ngữ và CV',
+    22: 'năm cuối hoặc mới đi làm 0–1 năm, đối mặt áp lực tài chính, phỏng vấn và chuyển cấp trưởng thành'
+  };
+  return map[age] || map[20];
+}
+
+function buildBulletinPrompt(age){
+  return [
+    'Hôm nay là ' + viLongDate(new Date()) + '.',
+    'Người đọc đang ' + age + ' tuổi: ' + ageContext(age) + '.',
+    'Hãy dùng Google Search để tra tin trong 7 ngày gần nhất, sau đó soạn bản tin buổi sáng cho riêng bạn ấy.',
+    '',
+    'YÊU CẦU NỘI DUNG:',
+    '1) tasks — đúng 3 việc làm được ngay hôm nay, 10–30 phút, vừa sức tuổi ' + age + ':',
+    '   - category "mind": rèn tư duy/kiến thức (học, đọc, viết, quan sát).',
+    '   - category "body": rèn kỷ luật/thể chất (ngủ, tập, dọn dẹp, bỏ một thói xấu).',
+    '   - category "social": rèn giao tiếp/tự tin (nói chuyện, hỏi han, xin phản hồi).',
+    '   Mỗi việc: title ngắn dưới 16 từ, thật cụ thể; detail 1–2 câu nói rõ cách làm.',
+    '2) news — đúng 3 tin/xu hướng MỚI, mỗi mảng đúng 1 tin:',
+    '   - "tech": công nghệ & AI ứng dụng; "money": kinh tế & tài chính cá nhân; "psych": tâm lý học & kỹ năng sự nghiệp.',
+    '   - Chỉ chọn thông tin có thật trong khoảng 7 ngày gần đây; nếu mảng nào không có tin mới đủ tin cậy, chọn một xu hướng đáng chú ý trong 30 ngày và ghi nguồn rõ.',
+    '   - bullets: tối đa 3 gạch đầu dòng, mỗi gạch dưới 18 từ, siêu dễ hiểu.',
+    '   - lesson: 1–2 câu bài học áp dụng được ngay cho người ' + age + ' tuổi ở Việt Nam.',
+    '   - source: tên cơ quan báo chí/nguồn ngắn gọn (ví dụ VnExpress, TechCrunch, WHO).',
+    '3) talk — một tình huống giao tiếp thật thường gặp ở tuổi này (bắt chuyện, từ chối khéo, xử lý khó xử, ngôn ngữ cơ thể).',
+    '   - situation: 1–2 câu mô tả tình huống; tip: 1–2 câu nguyên tắc cốt lõi.',
+    '   - scripts: đúng 2 câu thoại mẫu tự nhiên, nói ra miệng được ngay, xưng "mình/bạn".',
+    '4) challenge — 1 thử thách nhỏ ngoài đời thực, làm được trong 24 giờ, an toàn, không cần tiền.',
+    '   - title dưới 14 từ; detail 2 câu hướng dẫn; metric: cách tự đánh giá (ví dụ "Ghi lại 3 câu bạn đã nói").',
+    '5) briefing — 60–90 từ tiếng Việt để đọc thành audio: chào buổi sáng, nhắc 3 việc, điểm 3 tin, chốt 1 câu động viên. Không emoji, không ký hiệu đặc biệt.',
+    '',
+    'Trả về DUY NHẤT JSON theo đúng cấu trúc sau (không thêm chữ nào ngoài JSON):',
+    '{"tasks":[{"category":"mind","title":"...","detail":"..."},{"category":"body","title":"...","detail":"..."},{"category":"social","title":"...","detail":"..."}],"news":[{"topic":"tech","headline":"...","bullets":["...","...","..."],"lesson":"...","source":"..."},{"topic":"money","headline":"...","bullets":["..."],"lesson":"...","source":"..."},{"topic":"psych","headline":"...","bullets":["..."],"lesson":"...","source":"..."}],"talk":{"title":"...","situation":"...","tip":"...","scripts":["...","..."]},"challenge":{"title":"...","detail":"...","metric":"..."},"briefing":"..."}',
+    '',
+    'Toàn bộ nội dung bằng tiếng Việt. Viết ngắn, chắc, dùng được ngay. Không nhắc đến việc bạn là AI.'
+  ].join('\n');
+}
+
+/* ---------- chuẩn hoá dữ liệu ---------- */
+function clean(v, max){
+  if (v == null) return '';
+  if (Array.isArray(v)) v = v.join(' ');
+  return String(v).replace(/\s+/g, ' ').trim().slice(0, max || 400);
+}
+function parseJSON(text){
+  let t = String(text || '').trim().replace(/^\uFEFF/, '');
+  t = t.replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '').trim();
+  const s = t.indexOf('{');
+  const e = t.lastIndexOf('}');
+  if (s < 0 || e <= s) throw new Error('AI trả về định dạng không phải JSON.');
+  return JSON.parse(t.slice(s, e + 1));
+}
+function normalizeBulletin(raw, age){
+  if (!raw || typeof raw !== 'object') throw new Error('Bản tin rỗng.');
+  const rawTasks = Array.isArray(raw.tasks) ? raw.tasks : [];
+  const order = ['mind', 'body', 'social'];
+  const tasks = order.map((cat, i) => {
+    const t = rawTasks.find(x => x && (x.category === cat)) || rawTasks[i] || {};
+    const title = clean(t.title || t.task, 140);
+    if (!title) throw new Error('Bản tin thiếu việc cần làm.');
+    return { category: cat, title, detail: clean(t.detail || t.why || t.how, 300) };
+  });
+  const rawNews = Array.isArray(raw.news) ? raw.news : [];
+  const wanted = ['tech', 'money', 'psych'];
+  const news = wanted.map((topic, i) => {
+    const n = rawNews.find(x => x && (x.topic === topic || (topic === 'psych' && x.topic === 'career'))) || rawNews[i];
+    if (!n) return null;
+    let bullets = Array.isArray(n.bullets) ? n.bullets : (typeof n.bullets === 'string' ? n.bullets.split(/\n+/) : []);
+    bullets = bullets.map(b => clean(b, 180)).filter(Boolean).slice(0, 3);
+    const headline = clean(n.headline || n.title, 200);
+    if (!headline) return null;
+    return { topic, headline, bullets, lesson: clean(n.lesson, 320), source: clean(n.source, 90) };
+  }).filter(Boolean);
+  if (!news.length) throw new Error('Bản tin thiếu phần tin tức.');
+  const talkRaw = raw.talk || {};
+  let scripts = Array.isArray(talkRaw.scripts) ? talkRaw.scripts : (talkRaw.scripts ? [talkRaw.scripts] : []);
+  scripts = scripts.map(s => clean(s && s.text ? s.text : s, 240)).filter(Boolean).slice(0, 3);
+  const talk = {
+    title: clean(talkRaw.title, 140) || 'Nói chuyện khéo, tự tin hơn',
+    situation: clean(talkRaw.situation, 420),
+    tip: clean(talkRaw.tip, 300),
+    scripts
+  };
+  const chRaw = raw.challenge || {};
+  const challenge = {
+    title: clean(chRaw.title, 160) || 'Làm một việc hơi khó hôm nay',
+    detail: clean(chRaw.detail, 420),
+    metric: clean(chRaw.metric, 120) || 'Trong 24 giờ tới'
+  };
+  return { age, tasks, news, talk, challenge, briefing: clean(raw.briefing, 900) };
+}
+
+/* ---------- cache theo ngày ---------- */
+function loadCache(){
+  const c = readJSON(keyOf('laban.bulletin'), null);
+  return c && c.data ? c : null;
+}
+function saveCache(data, at, grounded, sources){
+  writeJSON(keyOf('laban.bulletin'), { age: state.age, at, grounded, sources, data });
+}
+
+/* ---------- xuất bản ---------- */
+async function publishBulletin(force){
+  if (state.busy) return;
+  const cached = loadCache();
+  if (!force && cached && cached.age === state.age){
+    applyBulletin(cached.data, cached.at, cached.grounded, cached.sources || [], true);
+    toast('Bản tin hôm nay đã có sẵn, không tốn lượt gọi API.');
+    return;
+  }
+  const key = getKey();
+  if (!key){
+    openSettings();
+    toast('Nhập Gemini API key để xuất bản bản tin.');
+    return;
+  }
+  if (state.speaking) stopSpeech();
+  const prompt = buildBulletinPrompt(state.age);
+  setBusy(true);
+  startLoadingCycle();
+  try {
+    const res = await callGemini({ key, system: SYSTEM_PROMPT, contents: [{ role: 'user', parts: [{ text: prompt }] }], temperature: 0.8, maxTokens: 3200, search: true });
+    let parsed = null;
+    const text = readText(res.data);
+    try { parsed = parseJSON(text); } catch(e){ parsed = null; }
+    if (!parsed){
+      const strict = prompt + '\n\nLƯU Ý CUỐI: CHỈ trả về một object JSON hợp lệ, không giải thích, không markdown.';
+      const r2 = await callGemini({ key, system: SYSTEM_PROMPT, contents: [{ role: 'user', parts: [{ text: strict }] }], temperature: 0.4, maxTokens: 3200, search: false, jsonMode: true });
+      parsed = parseJSON(readText(r2.data));
+    }
+    const data = normalizeBulletin(parsed, state.age);
+    const at = Date.now();
+    const grounded = res.usedSearch;
+    const sources = readSources(res.data);
+    state.generatedAt = at;
+    state.grounded = grounded;
+    state.sources = sources;
+    saveCache(data, at, grounded, sources);
+    applyBulletin(data, at, grounded, sources, false);
+    toast('☀️ Bản tin đã xong. Chúc bạn một ngày sắc bén!');
+  } catch(err){
+    const box = $('errorBox');
+    $('errorText').textContent = (err && err.message) ? err.message : 'Lỗi không xác định.';
+    box.hidden = false;
+    setStatus('error', 'Xuất bản thất bại');
+    toast('Không xuất bản được — xem thông báo phía trên.');
+  } finally {
+    stopLoadingCycle();
+    setBusy(false);
+  }
+}
+
+function applyBulletin(data, at, grounded, sources, fromCache){
+  state.bulletin = data;
+  state.generatedAt = at;
+  state.grounded = !!grounded;
+  state.sources = sources || [];
+  renderBulletin();
+  $('bulletin').hidden = false;
+  $('emptyState').hidden = true;
+  $('loadingState').hidden = true;
+  $('errorBox').hidden = true;
+  const time = viTime(at);
+  $('bulletinMeta').textContent = (fromCache ? 'Đã lưu trên máy' : 'Vừa biên tập') + (time ? ' · ' + time : '') + (state.grounded ? ' · đã quét Internet' : ' · nguồn AI');
+  setStatus('saved', fromCache ? 'Đang xem bản tin đã lưu hôm nay' : 'Bản tin hôm nay đã lưu');
+  loadNote();
+  renderStreak();
+  if (!fromCache) {
+    try { $('bulletin').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch(e){}
+  }
+}
+
+/* ---------- render ---------- */
+function renderBulletin(){
+  renderTasks();
+  renderNews();
+  renderTalk();
+  renderChallenge();
+}
+function tasksState(){
+  const s = readJSON(keyOf('laban.tasks'), null);
+  if (s && s.at === state.generatedAt && Array.isArray(s.done) && s.done.length === 3) return s;
+  return { at: state.generatedAt, done: [false, false, false] };
+}
+function saveTasksState(s){ writeJSON(keyOf('laban.tasks'), s); }
+function renderTasks(){
+  const wrap = $('tasksList');
+  wrap.textContent = '';
+  const st = tasksState();
+  state.taskDone = st.done;
+  state.bulletin.tasks.forEach((task, i) => {
+    const row = el('div', 'task' + (st.done[i] ? ' is-done' : ''));
+    const check = el('label', 'task-check');
+    const input = document.createElement('input');
+    input.type = 'checkbox';
+    input.checked = !!st.done[i];
+    input.setAttribute('aria-label', 'Đánh dấu hoàn thành: ' + task.title);
+    const box = el('span', 'box');
+    check.appendChild(input);
+    check.appendChild(box);
+    const main = el('div', 'task-main');
+    main.appendChild(el('div', 'task-cat', CAT_LABEL[task.category] || 'Việc hôm nay'));
+    main.appendChild(el('div', 'task-title', task.title));
+    if (task.detail) main.appendChild(el('div', 'task-detail', task.detail));
+    row.appendChild(check);
+    row.appendChild(main);
+    input.addEventListener('change', () => {
+      const s = tasksState();
+      s.done[i] = input.checked;
+      saveTasksState(s);
+      state.taskDone = s.done;
+      row.classList.toggle('is-done', input.checked);
+      updateTaskProgress();
+      if (s.done.every(Boolean)) rewardStreak();
+    });
+    wrap.appendChild(row);
+  });
+  updateTaskProgress();
+}
+function updateTaskProgress(){
+  const done = (state.taskDone || []).filter(Boolean).length;
+  const bar = $('taskProgressBar');
+  if (bar) bar.style.width = (done / 3 * 100) + '%';
+  const hint = $('taskHint');
+  if (hint) hint.textContent = done === 3
+    ? 'Đủ 3 việc hôm nay. Chuỗi ngày đã được giữ. 🎯'
+    : done + '/3 việc — còn ' + (3 - done) + ' việc nữa để giữ chuỗi.';
+}
+function renderNews(){
+  const wrap = $('newsList');
+  wrap.textContent = '';
+  const d = state.bulletin;
+  d.news.forEach(n => {
+    const item = el('div', 'news-item');
+    const topic = TOPICS[n.topic] || TOPICS.tech;
+    item.appendChild(el('span', 'news-topic ' + topic.cls, topic.label));
+    item.appendChild(el('h3', 'news-headline', n.headline));
+    if (n.bullets && n.bullets.length){
+      const ul = el('ul', 'news-bullets');
+      n.bullets.forEach(b => ul.appendChild(el('li', '', b)));
+      item.appendChild(ul);
+    }
+    if (n.lesson){
+      const lesson = el('div', 'news-lesson');
+      lesson.appendChild(el('b', '', 'Bài học áp dụng'));
+      lesson.appendChild(document.createTextNode(n.lesson));
+      item.appendChild(lesson);
+    }
+    if (n.source) item.appendChild(el('p', 'news-source', 'Nguồn: ' + n.source));
+    wrap.appendChild(item);
+  });
+  const foot = $('sourcesFoot');
+  foot.textContent = '';
+  const list = (state.sources || []).filter(s => /^https?:\/\//i.test(s.uri || ''));
+  if (list.length && state.grounded){
+    const b = el('b', '', 'Nguồn Google Search');
+    foot.appendChild(b);
+    foot.appendChild(document.createTextNode(' — '));
+    list.forEach((s, i) => {
+      let label = s.title || '';
+      try { if (!label) label = new URL(s.uri).hostname; } catch(e){ label = 'nguồn'; }
+      const a = el('a', '', label);
+      a.href = s.uri;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      foot.appendChild(a);
+      if (i < list.length - 1) foot.appendChild(document.createTextNode(' · '));
+    });
+    foot.hidden = false;
+  } else {
+    foot.hidden = true;
+  }
+}
+function renderTalk(){
+  const d = state.bulletin;
+  $('talkTitle').textContent = d.talk.title || 'Nói chuyện khéo, tự tin hơn';
+  $('talkSituation').textContent = d.talk.situation || '';
+  $('talkTip').textContent = d.talk.tip || '';
+  const wrap = $('talkScripts');
+  wrap.textContent = '';
+  (d.talk.scripts || []).forEach((line, i) => {
+    const box = el('div', 'script');
+    box.innerText = '';
+    const label = el('span', 'script-label', 'Câu mẫu ' + (i + 1) + ' — nói được ngay');
+    const txt = el('span', '', line);
+    box.appendChild(label);
+    box.appendChild(txt);
+    wrap.appendChild(box);
+  });
+}
+function renderChallenge(){
+  const c = state.bulletin.challenge;
+  $('challengeTitle').textContent = c.title || '';
+  $('challengeDetail').textContent = c.detail || '';
+  $('challengeMeta').textContent = '⏱ ' + (c.metric || 'Trong 24 giờ tới');
+}
+function loadNote(){
+  const val = lsGet(keyOf('laban.note')) || '';
+  const ta = $('noteInput');
+  if (ta) ta.value = val;
+  const saved = $('noteSaved');
+  if (saved) saved.classList.remove('show');
+}
+let noteTimer = 0;
+function bindNote(){
+  const ta = $('noteInput');
+  if (!ta) return;
+  ta.addEventListener('input', () => {
+    clearTimeout(noteTimer);
+    noteTimer = setTimeout(() => {
+      lsSet(keyOf('laban.note'), ta.value.slice(0, 600));
+      const saved = $('noteSaved');
+      if (saved){ saved.classList.add('show'); setTimeout(() => saved.classList.remove('show'), 1600); }
+    }, 500);
+  });
+}
+
+/* ---------- audio ---------- */
+function audioParts(){
+  const d = state.bulletin;
+  if (!d) return [];
+  const greeting = 'La Bàn 18 22. Bản tin sáng ' + viLongDate(new Date()) + '.';
+  let parts;
+  if (d.briefing){
+    parts = [greeting + ' ' + d.briefing];
+  } else {
+    parts = [greeting];
+    parts.push('Ba việc hôm nay. ' + d.tasks.map((t, i) => 'Việc ' + (i + 1) + ': ' + t.title + '. ' + t.detail).join(' '));
+    parts.push('Bản tin tinh hoa. ' + d.news.map(n => {
+      const label = (TOPICS[n.topic] || TOPICS.tech).label;
+      return label + ': ' + n.headline + '. ' + (n.bullets || []).join('. ') + '. Bài học: ' + n.lesson;
+    }).join(' '));
+  }
+  if (d.talk && d.talk.situation) parts.push('Bí kíp giao tiếp. ' + d.talk.situation + ' ' + d.talk.tip + ' Thử nói: ' + (d.talk.scripts || []).join(' '));
+  parts.push('Thử thách 24 giờ. ' + d.challenge.title + '. ' + d.challenge.detail);
+  return parts;
+}
+function toggleAudio(){
+  if (state.speaking) { stopSpeech(); return; }
+  if (!state.bulletin){ toast('Xuất bản bản tin trước rồi nghe nhé.'); return; }
+  startSpeech(audioParts());
+}
+/* ---------- chat cố vấn ---------- */
+function chatSystem(){
+  return [
+    'Bạn là "Cố vấn La Bàn", người bạn lớn từng trải, thẳng thắn và thực tế, đang trò chuyện 1-1 với một người Việt ' + state.age + ' tuổi.',
+    'Bối cảnh người đọc: ' + ageContext(state.age) + '.',
+    'Phong cách: xưng "mình", gọi "bạn"; nói ngắn, chắc, ưu tiên gạch đầu dòng; đưa việc làm được ngay trong tuần này.',
+    'Trả lời tối đa 180 từ trừ khi được hỏi chi tiết. Không sáo rỗng, không hứa hẹn, không bịa số liệu hay nguồn.',
+    'Nếu thiếu thông tin quan trọng, hỏi lại đúng 1 câu ngắn trước khi tư vấn.',
+    'Với vấn đề sức khỏe tâm thần nghiêm trọng, khuyên tìm chuyên gia hoặc đường dây hỗ trợ; không chẩn đoán.',
+    'Có thể dùng **bold** cho ý chính. Không dùng bảng, không dùng tiêu đề markdown.'
+  ].join(' ');
+}
+function formatReply(text){
+  const safe = esc(text);
+  const lines = safe.split(/\n+/);
+  let html = '';
+  let inList = false;
+  lines.forEach(raw => {
+    const line = raw.trim();
+    const bullet = line.match(/^[-•*]\s+(.*)$/);
+    const numbered = line.match(/^\d+[.)]\s+(.*)$/);
+    if (bullet || numbered){
+      if (!inList){ html += '<ul>'; inList = true; }
+      html += '<li>' + boldify(bullet ? bullet[1] : numbered[1]) + '</li>';
+    } else {
+      if (inList){ html += '</ul>'; inList = false; }
+      if (line) html += '<p>' + boldify(line) + '</p>';
+    }
+  });
+  if (inList) html += '</ul>';
+  return html || '<p></p>';
+}
+function boldify(s){ return s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`([^`]+)`/g, '<strong>$1</strong>'); }
+function addBubble(role, text, opts){
+  opts = opts || {};
+  const log = $('chatLog');
+  const empty = $('chatEmpty');
+  if (empty) empty.hidden = true;
+  const msg = el('div', 'msg ' + role + (opts.err ? ' err' : ''));
+  if (role === 'model') msg.appendChild(el('span', 'msg-tag', opts.err ? 'Lỗi' : 'Cố vấn'));
+  if (role === 'model' && !opts.err){
+    const div = document.createElement('div');
+    div.innerHTML = formatReply(text);
+    msg.appendChild(div);
+  } else {
+    msg.appendChild(document.createTextNode(text));
+  }
+  log.appendChild(msg);
+  log.scrollTop = log.scrollHeight;
+  return msg;
+}
+function chatHistory(){
+  const out = [];
+  state.chat.slice(-12).forEach(m => {
+    const text = (m.parts && m.parts[0] && m.parts[0].text) || '';
+    if (!text) return;
+    const last = out[out.length - 1];
+    if (last && last.role === m.role) last.parts[0].text += '\n\n' + text;
+    else out.push({ role: m.role, parts: [{ text }] });
+  });
+  while (out.length && out[0].role !== 'user') out.shift();
+  return out;
+}
+function showTyping(){
+  const log = $('chatLog');
+  const tag = el('div', 'msg model');
+  tag.id = 'typingMsg';
+  tag.appendChild(el('span', 'msg-tag', 'Cố vấn đang viết'));
+  const dots = el('span', 'typing');
+  dots.appendChild(el('i'));
+  dots.appendChild(el('i'));
+  dots.appendChild(el('i'));
+  tag.appendChild(dots);
+  log.appendChild(tag);
+  log.scrollTop = log.scrollHeight;
+}
+function hideTyping(){
+  const t = $('typingMsg');
+  if (t) t.remove();
+}
+async function sendChat(raw){
+  const text = String(raw || '').trim().slice(0, 1200);
+  if (!text || state.chatBusy) return;
+  const input = $('chatInput');
+  if (input){ input.value = ''; input.style.height = 'auto'; }
+  addBubble('user', text);
+  state.chat.push({ role: 'user', parts: [{ text }] });
+  if (state.chat.length > 20) state.chat = state.chat.slice(-20);
+  const key = getKey();
+  if (!key){
+    addBubble('model', 'Mình cần Gemini API key để trả lời bạn. Bấm ⚙️ ở góc trên, dán key vào rồi gửi lại nhé. Key chỉ lưu trên máy bạn.', { err: true });
+    openSettings();
+    return;
+  }
+  state.chatBusy = true;
+  const send = $('chatSend');
+  if (send) send.disabled = true;
+  showTyping();
+  try {
+    const res = await callGemini({
+      key,
+      system: chatSystem(),
+      contents: chatHistory(),
+      temperature: 0.85,
+      maxTokens: 1800,
+      search: true
+    });
+    const reply = readText(res.data);
+    state.chat.push({ role: 'model', parts: [{ text: reply }] });
+    if (state.chat.length > 20) state.chat = state.chat.slice(-20);
+    hideTyping();
+    addBubble('model', reply);
+  } catch(err){
+    hideTyping();
+    addBubble('model', 'Chưa trả lời được: ' + ((err && err.message) || 'lỗi không xác định'), { err: true });
+  } finally {
+    state.chatBusy = false;
+    if (send) send.disabled = false;
+  }
+}
+/* ---------- chọn tuổi ---------- */
+function setAge(age, opts){
+  opts = opts || {};
+  age = +age;
+  if (!(age >= 18 && age <= 22)) age = 20;
+  state.age = age;
+  lsSet(LS.age, String(age));
+  const btns = document.querySelectorAll('#ageSeg button');
+  for (let i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', String(+btns[i].dataset.age === age));
+  const hint = $('ageHint');
+  if (hint) hint.textContent = age + ' tuổi · nhiệm vụ vừa sức';
+  if (opts.initial) return;
+  const cache = loadCache();
+  const compatible = !!(cache && cache.age === age);
+  if (state.bulletin && !compatible){
+    state.bulletin = null;
+    stopSpeech();
+    $('bulletin').hidden = true;
+    $('errorBox').hidden = true;
+    if (!state.busy){ $('emptyState').hidden = false; $('loadingState').hidden = true; }
+    setStatus('', 'Đổi tuổi — xuất bản lại để nhận việc đúng tuổi');
+    toast('Đã chuyển sang ' + age + ' tuổi. Bấm xuất bản để nhận bản tin mới.');
+  } else if (!state.bulletin && compatible){
+    applyBulletin(cache.data, cache.at, cache.grounded, cache.sources || [], true);
+    toast('Đã mở bản tin hôm nay cho tuổi ' + age + '.');
+  } else if (!state.bulletin){
+    setStatus('', getKey() ? 'Sẵn sàng xuất bản' : 'Chưa có key — bấm ⚙️ để bắt đầu');
+  }
+}
+
+/* ---------- cài đặt ---------- */
+function openSettings(){
+  const m = $('settingsModal');
+  const inp = $('apiKeyInput');
+  if (inp){ inp.value = getKey(); inp.type = 'password'; }
+  const toggle = $('keyToggle');
+  if (toggle) toggle.textContent = '👁';
+  m.hidden = false;
+  if (window.innerWidth >= 900){
+    setTimeout(() => { try { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); } catch(e){} }, 80);
+  }
+}
+function closeSettings(){ $('settingsModal').hidden = true; }
+function saveKey(){
+  const inp = $('apiKeyInput');
+  const v = (inp.value || '').trim();
+  if (!v){ toast('Key đang trống — dán key Gemini vào ô trên.'); return; }
+  if (v.length < 20){ toast('Key trông chưa đúng (quá ngắn). Kiểm tra lại giúp mình.'); return; }
+  lsSet(LS.key, v);
+  closeSettings();
+  toast('🔑 Đã lưu key trên thiết bị này.');
+  if (!state.bulletin && !state.busy) setStatus('', 'Sẵn sàng xuất bản');
+}
+function clearKey(){
+  lsDel(LS.key);
+  const inp = $('apiKeyInput');
+  if (inp) inp.value = '';
+  toast('Đã xoá key khỏi thiết bị.');
+  if (!state.bulletin && !state.busy) setStatus('', 'Chưa có key — bấm ⚙️ để bắt đầu');
+}
+
+/* ---------- khởi động ---------- */
+function init(){
+  initTheme();
+  if ('speechSynthesis' in window){
+    refreshVoices();
+    speechSynthesis.onvoiceschanged = refreshVoices;
+    setTimeout(refreshVoices, 800);
+  }
+  $('dateLabel').textContent = viLongDate(new Date());
+  const now = new Date();
+  const doy = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
+  $('issueLabel').textContent = 'Số ' + String(doy).padStart(3, '0');
+
+  const savedAge = parseInt(lsGet(LS.age) || '20', 10);
+  setAge(savedAge, { initial: true });
+  renderStreak();
+
+  const cache = loadCache();
+  if (cache && cache.age === state.age && cache.data){
+    applyBulletin(cache.data, cache.at || Date.now(), cache.grounded, cache.sources || [], true);
+  } else {
+    $('emptyState').hidden = false;
+    if (cache && cache.age !== state.age){
+      setStatus('', 'Bản tin hôm nay đã lưu cho tuổi ' + cache.age + ' — chọn lại tuổi đó để mở');
+    } else if (!getKey()){
+      setStatus('', 'Chưa có key — bấm ⚙️ để bắt đầu');
+    } else {
+      setStatus('', 'Sẵn sàng xuất bản');
+    }
+  }
+
+  /* sự kiện */
+  $('themeBtn').addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme');
+    applyTheme(cur === 'dark' ? 'light' : 'dark', true);
+  });
+  $('settingsBtn').addEventListener('click', openSettings);
+  $('emptyKeyBtn').addEventListener('click', openSettings);
+  $('errorSettings').addEventListener('click', openSettings);
+  $('settingsClose').addEventListener('click', closeSettings);
+  $('settingsModal').addEventListener('click', (e) => { if (e.target === $('settingsModal')) closeSettings(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !$('settingsModal').hidden) closeSettings();
+  });
+  $('keyToggle').addEventListener('click', () => {
+    const inp = $('apiKeyInput');
+    const show = inp.type === 'password';
+    inp.type = show ? 'text' : 'password';
+    $('keyToggle').textContent = show ? '🙈' : '👁';
+    try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch(e){}
+  });
+  $('keySave').addEventListener('click', saveKey);
+  $('keyClear').addEventListener('click', clearKey);
+  $('apiKeyInput').addEventListener('keydown', (e) => { if (e.key === 'Enter'){ e.preventDefault(); saveKey(); } });
+
+  $('ageSeg').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-age]');
+    if (btn) setAge(+btn.dataset.age);
+  });
+
+  $('publishBtn').addEventListener('click', () => publishBulletin(false));
+  $('refreshBtn').addEventListener('click', () => publishBulletin(true));
+  $('audioBtn').addEventListener('click', toggleAudio);
+  $('errorRetry').addEventListener('click', () => { $('errorBox').hidden = true; publishBulletin(false); });
+
+  bindNote();
+
+  $('chatForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    sendChat($('chatInput').value);
+  });
+  $('chatInput').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey){
+      e.preventDefault();
+      sendChat(e.target.value);
+    }
+  });
+  $('chatInput').addEventListener('input', (e) => {
+    e.target.style.height = 'auto';
+    e.target.style.height = Math.min(e.target.scrollHeight, 130) + 'px';
+  });
+  const chips = document.querySelectorAll('.chat-chip');
+  for (let i = 0; i < chips.length; i++){
+    chips[i].addEventListener('click', () => sendChat(chips[i].textContent));
+  }
+
+  window.addEventListener('offline', () => toast('Mất mạng — bản tin đã lưu vẫn đọc được.'));
+  window.addEventListener('online', () => toast('Đã có mạng trở lại.'));
+
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+}
+
+init();
+</script>
+</body>
+</html>
