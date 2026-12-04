@@ -54,7 +54,7 @@ Trên iPhone: mở bằng Safari → **Chia sẻ** → **Thêm vào MH chính**.
 | Endpoint | `https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key=...` |
 | Grounding | `tools: [{ googleSearch: {} }]` |
 | Fallback | Nếu request kèm search thất bại → tự gọi lại **không** kèm `tools`, không hiện lỗi cho người dùng |
-| Định dạng trả về | JSON thuần (prompt ép schema); nếu parse lỗi → gọi lại lần 2 với `responseMimeType: application/json`, không search |
+| Định dạng trả về | JSON thuần, `maxOutputTokens: 4096`; `safeParseJson()` lọc fence, sửa xuống dòng/ngoặc kép lỗi, tự đóng ngoặc khi bị cắt; nếu vẫn hỏng → gọi lại 1 lần với `responseMimeType: application/json`, không search |
 | Chat | Cùng model, `temperature 0.85`, history 12 lượt gần nhất, cũng bật search + fallback |
 
 Đổi model: sửa hằng số `MODEL` ở đầu khối `<script>` trong `index.html`. Nếu model không tồn tại, app báo lỗi 404 kèm hướng dẫn.
@@ -117,13 +117,15 @@ Quy tắc cache:
 5. **Service worker**: chỉ Network-First cho tài nguyên cùng origin. Không cache request tới `generativelanguage.googleapis.com`; khi bump phiên bản, sửa `VERSION` trong `sw.js`.
 6. **Không lưu key ở đâu khác** `localStorage`; không gửi key vào prompt, log hay URL ngoài endpoint Google.
 7. **Chống lỗi API**: lỗi 400/401/403/404/429/5xx được map sang thông báo tiếng Việt dễ hiểu trong `humanError()`.
+8. **Chống vỡ JSON**: mọi phản hồi bản tin đi qua `safeParseJson()` — lọc ```` ```json ````, trích object ngoài cùng, escape ký tự xuống dòng và ngoặc kép chưa escape bên trong chuỗi, tự đóng ngoặc nếu bị cắt cuối. Nếu vẫn không chuẩn hoá được mới gọi lại **1 lần** (JSON mode, không search). Luôn giữ `maxOutputTokens: 4096` cho bản tin.
+9. **Ngày thực tế trong prompt**: `viPromptDate()` tạo chuỗi dạng `Thứ Sáu, ngày 04/12/2026` từ đồng hồ hệ thống; prompt nêu rõ mốc này + UTC+7 và yêu cầu chỉ lấy tin trong 7 ngày gần nhất.
 
 ---
 
 ## 6. Tính năng
 
 - **Xuất bản bản tin theo ngày & độ tuổi** — prompt thay đổi theo tuổi 18/19/20/21/22 với bối cảnh riêng.
-- **Google Search Grounding thời gian thực** — AI tự tra tin 7 ngày gần nhất; nguồn trích dẫn hiển thị dưới thẻ tin.
+- **Google Search Grounding thời gian thực** — prompt truyền đúng ngày hệ thống (ví dụ “Thứ Sáu, ngày 04/12/2026”, UTC+7), AI tự tra tin 7 ngày gần nhất; nguồn trích dẫn hiển thị dưới thẻ tin.
 - **4 chuyên mục** — La bàn 3 việc (checkbox + streak), Bản tin tinh hoa (3 mảng), Bí kíp giao tiếp (tình huống + câu thoại), Thử thách 24h (ghi chú tự lưu).
 - **Nghe điểm tin** — `speechSynthesis`, giọng `vi-VN`, nút bật/dừng.
 - **Mini Mentor Chat** — hỏi đáp 1-1, giữ ngữ cảnh 12 lượt, định dạng gạch đầu dòng.

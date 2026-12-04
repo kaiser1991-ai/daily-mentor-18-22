@@ -568,6 +568,10 @@ function viLongDate(d){
   try { return new Intl.DateTimeFormat('vi-VN', { weekday:'long', day:'2-digit', month:'long', year:'numeric' }).format(d); }
   catch(e){ return d.toLocaleDateString(); }
 }
+function viPromptDate(d){
+  const weekdays = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+  return weekdays[d.getDay()] + ', ngày ' + pad2(d.getDate()) + '/' + pad2(d.getMonth() + 1) + '/' + d.getFullYear();
+}
 function viTime(ts){
   try { return new Intl.DateTimeFormat('vi-VN', { hour:'2-digit', minute:'2-digit' }).format(new Date(ts)); }
   catch(e){ return ''; }
@@ -696,7 +700,7 @@ async function apiAttempt(body, key, useSearch){
 async function callGemini(opts){
   const body = { contents: opts.contents, generationConfig: {
     temperature: opts.temperature == null ? 0.75 : opts.temperature,
-    maxOutputTokens: opts.maxTokens || 2600,
+    maxOutputTokens: opts.maxTokens || 4096,
     topP: 0.9
   }};
   if (opts.system) body.systemInstruction = { parts: [{ text: opts.system }] };
@@ -808,10 +812,12 @@ function ageContext(age){
 }
 
 function buildBulletinPrompt(age){
+  const today = viPromptDate(new Date());
   return [
-    'Hôm nay là ' + viLongDate(new Date()) + '.',
+    'Hôm nay là ' + today + ' (giờ địa phương Việt Nam, múi giờ UTC+7).',
     'Người đọc đang ' + age + ' tuổi: ' + ageContext(age) + '.',
-    'Hãy dùng Google Search để tra tin trong 7 ngày gần nhất, sau đó soạn bản tin buổi sáng cho riêng bạn ấy.',
+    'Hãy dùng Google Search để tra tin trong 7 ngày gần nhất tính đến đúng ngày ' + today + ', sau đó soạn bản tin buổi sáng cho riêng bạn ấy.',
+    'Ưu tiên sự kiện và xu hướng công nghệ/AI, kinh tế, tâm lý đang thực sự diễn ra trong tuần này. Không dùng tin cũ hơn 30 ngày trừ khi đó là xu hướng nền; tuyệt đối không bịa sự kiện, số liệu hay nguồn.',
     '',
     'YÊU CẦU NỘI DUNG:',
     '1) tasks — đúng 3 việc làm được ngay hôm nay, 10–30 phút, vừa sức tuổi ' + age + ':',
@@ -845,13 +851,116 @@ function clean(v, max){
   if (Array.isArray(v)) v = v.join(' ');
   return String(v).replace(/\s+/g, ' ').trim().slice(0, max || 400);
 }
-function parseJSON(text){
-  let t = String(text || '').trim().replace(/^\uFEFF/, '');
-  t = t.replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '').trim();
+/* ---------- JSON an toàn: fence, xuống dòng, ngoặc kép, cắt ngang ---------- */
+function stripJsonFences(rawText){
+  let t = String(rawText == null ? '' : rawText).trim().replace(/^\uFEFF/, '');
+  t = t.replace(/```[ \t]*(?:json|JSON)?[ \t]*/g, '').trim();
   const s = t.indexOf('{');
-  const e = t.lastIndexOf('}');
-  if (s < 0 || e <= s) throw new Error('AI trả về định dạng không phải JSON.');
-  return JSON.parse(t.slice(s, e + 1));
+  if (s > 0) t = t.slice(s);
+  return t;
+}
+function scanJsonState(t){
+  let inStr = false, esc = false;
+  const stack = [];
+  for (let i = 0; i < t.length; i++){
+    const c = t[i];
+    if (inStr){
+      if (esc) esc = false;
+      else if (c === '\\') esc = true;
+      else if (c === '"') inStr = false;
+    } else {
+      if (c === '"') inStr = true;
+      else if (c === '{' || c === '[') stack.push(c);
+      else if (c === '}' || c === ']'){ if (stack.length) stack.pop(); }
+    }
+  }
+  return { inStr, esc, stack };
+}
+function sanitizeJsonText(t){
+  let out = '', inStr = false, esc = false;
+  for (let i = 0; i < t.length; i++){
+    const c = t[i];
+    if (inStr){
+      if (esc){ out += c; esc = false; continue; }
+      if (c === '\\'){ out += c; esc = true; continue; }
+      if (c === '"'){
+        let j = i + 1;
+        while (j < t.length && (t[j] === ' ' || t[j] === '\t' || t[j] === '\r' || t[j] === '\n')) j++;
+        const n = t[j];
+        if (n === undefined || n === ',' || n === ':' || n === '}' || n === ']'){
+          out += '"';
+          inStr = false;
+        } else {
+          out += '\\"';
+        }
+        continue;
+      }
+      if (c === '\n'){ out += '\\n'; continue; }
+      if (c === '\r'){ out += '\\r'; continue; }
+      if (c === '\t'){ out += '\\t'; continue; }
+      out += c;
+    } else {
+      out += c;
+      if (c === '"') inStr = true;
+    }
+  }
+  return { text: out, inStr };
+}
+function closeJsonText(t){
+  let out = t;
+  for (let pass = 0; pass < 4; pass++){
+    out = out.replace(/[\s,]+$/, '');
+    if (!/:\s*$/.test(out)) break;
+    const open = Math.max(out.lastIndexOf('{'), out.lastIndexOf('['));
+    const comma = out.lastIndexOf(',');
+    out = out.slice(0, comma > open ? comma : open + 1);
+  }
+  let st = scanJsonState(out);
+  if (st.inStr){ out += st.esc ? '\\"' : '"'; st = scanJsonState(out); }
+  for (let i = st.stack.length - 1; i >= 0; i--) out += st.stack[i] === '{' ? '}' : ']';
+  return out;
+}
+function lastCommaOutsideString(t){
+  let inStr = false, esc = false, idx = -1;
+  for (let i = 0; i < t.length; i++){
+    const c = t[i];
+    if (inStr){
+      if (esc) esc = false;
+      else if (c === '\\') esc = true;
+      else if (c === '"') inStr = false;
+    } else if (c === '"') inStr = true;
+    else if (c === ',') idx = i;
+  }
+  return idx;
+}
+function tryJsonObject(text){
+  if (!text) return null;
+  try {
+    const v = JSON.parse(text);
+    return (v && typeof v === 'object' && !Array.isArray(v)) ? v : null;
+  } catch(e){ return null; }
+}
+function safeParseJson(rawText){
+  const base = stripJsonFences(rawText);
+  if (!base) throw new Error('AI không trả về nội dung JSON.');
+  const cleaned = sanitizeJsonText(base);
+  const candidates = [base, cleaned.text, closeJsonText(cleaned.text)];
+  let src = cleaned.text;
+  for (let i = 0; i < 40; i++){
+    const cut = lastCommaOutsideString(src);
+    if (cut < 0) break;
+    src = src.slice(0, cut);
+    candidates.push(closeJsonText(src));
+  }
+  const seen = {};
+  for (let i = 0; i < candidates.length; i++){
+    const c = candidates[i];
+    if (!c || seen[c]) continue;
+    seen[c] = 1;
+    const parsed = tryJsonObject(c);
+    if (parsed) return parsed;
+  }
+  throw new Error('AI trả về JSON bị lỗi hoặc bị cắt ngang.');
 }
 function normalizeBulletin(raw, age){
   if (!raw || typeof raw !== 'object') throw new Error('Bản tin rỗng.');
@@ -922,16 +1031,15 @@ async function publishBulletin(force){
   setBusy(true);
   startLoadingCycle();
   try {
-    const res = await callGemini({ key, system: SYSTEM_PROMPT, contents: [{ role: 'user', parts: [{ text: prompt }] }], temperature: 0.8, maxTokens: 3200, search: true });
-    let parsed = null;
+    const res = await callGemini({ key, system: SYSTEM_PROMPT, contents: [{ role: 'user', parts: [{ text: prompt }] }], temperature: 0.8, maxTokens: 4096, search: true });
     const text = readText(res.data);
-    try { parsed = parseJSON(text); } catch(e){ parsed = null; }
-    if (!parsed){
-      const strict = prompt + '\n\nLƯU Ý CUỐI: CHỈ trả về một object JSON hợp lệ, không giải thích, không markdown.';
-      const r2 = await callGemini({ key, system: SYSTEM_PROMPT, contents: [{ role: 'user', parts: [{ text: strict }] }], temperature: 0.4, maxTokens: 3200, search: false, jsonMode: true });
-      parsed = parseJSON(readText(r2.data));
+    let data = null;
+    try { data = normalizeBulletin(safeParseJson(text), state.age); } catch(e){ data = null; }
+    if (!data){
+      const strict = prompt + '\n\nLƯU Ý CUỐI: CHỈ trả về MỘT object JSON hợp lệ, đầy đủ các khóa, không markdown, không giải thích. Bên trong chuỗi không được có dấu xuống dòng thô hay ngoặc kép chưa escape; hãy dùng \\n và \\" khi cần.';
+      const r2 = await callGemini({ key, system: SYSTEM_PROMPT, contents: [{ role: 'user', parts: [{ text: strict }] }], temperature: 0.35, maxTokens: 4096, search: false, jsonMode: true });
+      data = normalizeBulletin(safeParseJson(readText(r2.data)), state.age);
     }
-    const data = normalizeBulletin(parsed, state.age);
     const at = Date.now();
     const grounded = res.usedSearch;
     const sources = readSources(res.data);
@@ -942,8 +1050,12 @@ async function publishBulletin(force){
     applyBulletin(data, at, grounded, sources, false);
     toast('☀️ Bản tin đã xong. Chúc bạn một ngày sắc bén!');
   } catch(err){
+    let msg = (err && err.message) ? err.message : 'Lỗi không xác định.';
+    if (/JSON|Unexpected|Expected|at position/i.test(msg)){
+      msg = 'AI trả về dữ liệu chưa hoàn chỉnh. App đã tự sửa và gọi lại một lần nhưng vẫn chưa đạt — bấm "Thử lại" giúp mình nhé. (' + msg + ')';
+    }
     const box = $('errorBox');
-    $('errorText').textContent = (err && err.message) ? err.message : 'Lỗi không xác định.';
+    $('errorText').textContent = msg;
     box.hidden = false;
     setStatus('error', 'Xuất bản thất bại');
     toast('Không xuất bản được — xem thông báo phía trên.');
